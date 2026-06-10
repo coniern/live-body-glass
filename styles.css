@@ -1,0 +1,367 @@
+:root {
+  color-scheme: dark;
+  --bg-top: #08111f;
+  --bg-bottom: #04070e;
+  --panel-bg: rgba(10, 18, 34, 0.52);
+  --panel-stroke: rgba(255, 255, 255, 0.12);
+  --panel-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  --text-primary: #eef6ff;
+  --text-secondary: rgba(238, 246, 255, 0.78);
+  --text-soft: rgba(238, 246, 255, 0.48);
+  --accent: #79c7ff;
+  --accent-strong: #8b7dff;
+  --accent-hot: #ff74be;
+  --success: #76f2bf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "SF Pro Display", "Segoe UI", sans-serif;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(121, 199, 255, 0.16), transparent 24%),
+    radial-gradient(circle at 82% 12%, rgba(255, 116, 190, 0.18), transparent 26%),
+    radial-gradient(circle at 50% 100%, rgba(139, 125, 255, 0.16), transparent 30%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+#input-video,
+#uploaded-video {
+  display: none;
+}
+
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.canvas-shell {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas-shell canvas {
+  display: block;
+}
+
+.control-dock {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: min(388px, calc(100vw - 32px));
+  display: grid;
+  gap: 16px;
+  z-index: 12;
+}
+
+.dock-card {
+  padding: 20px 20px 18px;
+  border-radius: 28px;
+  background: linear-gradient(150deg, rgba(16, 26, 48, 0.72), var(--panel-bg));
+  border: 1px solid var(--panel-stroke);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+.dock-card--hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.dock-card--hero::after {
+  content: "";
+  position: absolute;
+  inset: -12% auto auto -10%;
+  width: 180px;
+  height: 180px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(121, 199, 255, 0.24), transparent 68%);
+  pointer-events: none;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+
+h1 {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  line-height: 0.96;
+}
+
+h2 {
+  font-size: 1.18rem;
+}
+
+.hero-copy,
+.tip-list,
+.section-title p {
+  color: var(--text-secondary);
+}
+
+.hero-copy {
+  margin: 12px 0 0;
+  line-height: 1.58;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.status-pill,
+.bottom-bar__chip {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+}
+
+.status-pill {
+  padding: 12px 12px 10px;
+}
+
+.status-pill__label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.status-pill strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.92rem;
+  line-height: 1.24;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.primary-button,
+.ghost-button,
+.upload-button {
+  min-height: 46px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.primary-button:hover,
+.ghost-button:hover,
+.upload-button:hover {
+  transform: translateY(-2px);
+}
+
+.primary-button {
+  color: white;
+  background: linear-gradient(135deg, var(--accent), var(--accent-hot));
+  box-shadow: 0 18px 28px rgba(121, 199, 255, 0.22);
+}
+
+.ghost-button,
+.upload-button {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.upload-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-button input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slider-stack {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.slider-field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.slider-field span {
+  color: var(--text-secondary);
+}
+
+.slider-field strong {
+  color: var(--text-primary);
+}
+
+.slider-field input {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.dock-card--tips {
+  padding-bottom: 16px;
+}
+
+.tip-list {
+  margin: 16px 0 0;
+  padding-left: 18px;
+  line-height: 1.62;
+}
+
+.bottom-bar {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  z-index: 12;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.bottom-bar__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--text-secondary);
+  backdrop-filter: blur(18px);
+}
+
+.chip-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, white, var(--success));
+  box-shadow:
+    0 0 0 4px rgba(118, 242, 191, 0.12),
+    0 0 20px rgba(118, 242, 191, 0.32);
+}
+
+.toast {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  z-index: 14;
+  min-width: 240px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(7, 12, 23, 0.78);
+  color: var(--text-primary);
+  box-shadow: 0 20px 38px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 920px) {
+  body {
+    overflow: auto;
+  }
+
+  .app-shell {
+    min-height: 100svh;
+    height: auto;
+  }
+
+  .control-dock {
+    position: relative;
+    top: 0;
+    right: 0;
+    width: 100%;
+    padding: 16px;
+  }
+
+  .bottom-bar {
+    position: relative;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0 16px 16px;
+  }
+
+  .toast {
+    left: 16px;
+    top: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .status-grid,
+  .action-row {
+    grid-template-columns: 1fr;
+  }
+}

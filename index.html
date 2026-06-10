@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    />
+    <title>Live Body Glass</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div id="canvas-shell" class="canvas-shell"></div>
+
+      <video id="input-video" playsinline muted></video>
+      <video id="uploaded-video" playsinline muted loop></video>
+
+      <aside class="control-dock">
+        <section class="dock-card dock-card--hero">
+          <p class="eyebrow">Realtime body cloaking</p>
+          <h1>Live Body Glass</h1>
+          <p class="hero-copy">
+            Capture an empty plate, step back into frame, then pinch thumb and
+            index finger to refract your body into flowing crystal glass.
+          </p>
+
+          <div class="status-grid">
+            <div class="status-pill">
+              <span class="status-pill__label">Plate</span>
+              <strong id="plate-status">Waiting for capture</strong>
+            </div>
+
+            <div class="status-pill">
+              <span class="status-pill__label">Gesture</span>
+              <strong id="gesture-status">Open hand</strong>
+            </div>
+
+            <div class="status-pill">
+              <span class="status-pill__label">Cloak Mix</span>
+              <strong id="cloak-status">0%</strong>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="capture-plate" class="primary-button" type="button">
+              Capture Plate
+            </button>
+            <button id="switch-camera" class="ghost-button" type="button">
+              Switch Camera
+            </button>
+          </div>
+
+          <div class="action-row">
+            <button id="use-captured" class="ghost-button" type="button">
+              Use Captured Plate
+            </button>
+            <label class="upload-button">
+              Upload World
+              <input
+                id="upload-world"
+                type="file"
+                accept="image/*,video/*"
+              />
+            </label>
+          </div>
+        </section>
+
+        <section class="dock-card">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Live tuning</p>
+              <h2>Glass Parameters</h2>
+            </div>
+          </div>
+
+          <div class="slider-stack">
+            <label class="slider-field">
+              <span>Body Glass</span>
+              <strong id="body-glass-value">62</strong>
+              <input id="body-glass" type="range" min="0" max="100" value="62" />
+            </label>
+
+            <label class="slider-field">
+              <span>Glow Spread</span>
+              <strong id="glow-spread-value">28</strong>
+              <input id="glow-spread" type="range" min="4" max="60" value="28" />
+            </label>
+
+            <label class="slider-field">
+              <span>Edge Glow</span>
+              <strong id="edge-glow-value">56</strong>
+              <input id="edge-glow" type="range" min="0" max="100" value="56" />
+            </label>
+
+            <label class="slider-field">
+              <span>Opacity</span>
+              <strong id="opacity-value">88%</strong>
+              <input id="opacity" type="range" min="25" max="100" value="88" />
+            </label>
+          </div>
+        </section>
+
+        <section class="dock-card dock-card--tips">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Workflow</p>
+              <h2>Best Results</h2>
+            </div>
+          </div>
+
+          <ol class="tip-list">
+            <li>Step out of the frame before capturing the plate.</li>
+            <li>Use even lighting and keep the torso clear of clutter.</li>
+            <li>Pinch near your body to launch the ripple from your fingers.</li>
+            <li>Upload an image or looping video to turn the body into another world.</li>
+          </ol>
+        </section>
+      </aside>
+
+      <div class="bottom-bar">
+        <div class="bottom-bar__chip">
+          <span class="chip-dot"></span>
+          <span id="camera-status">Starting camera...</span>
+        </div>
+        <div class="bottom-bar__chip">
+          <span>MediaPipe Hands + Selfie Segmentation + WebGL refraction</span>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
