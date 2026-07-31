@@ -23,7 +23,7 @@ Browser-side real-time "body invisibility" demo that turns a person into refract
 Serve the folder on `localhost` so camera access works in a secure context:
 
 ```sh
-cd /Users/mac/Desktop/live-body-glass
+cd .
 python3 -m http.server 4173
 ```
 
